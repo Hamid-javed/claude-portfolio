@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Hamid Javed — Portfolio Wireframes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="wireframes/common.jsx"></script>
+<script type="text/babel" src="wireframes/direction-a-classic.jsx"></script>
+<script type="text/babel" src="wireframes/direction-b-terminal.jsx"></script>
+<script type="text/babel" src="wireframes/direction-c-split.jsx"></script>
+<script type="text/babel" src="wireframes/direction-d-horizontal.jsx"></script>
+<script type="text/babel" src="wireframes/sections.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <DesignCanvas>
+      {/* INTRO / README */}
+      <DCSection id="readme" title="Portfolio wireframes — Hamid Javed" subtitle="Low-fi exploration · 4 page directions + section deep-dives + mobile. Click any artboard to focus.">
+        <DCArtboard id="brief" label="the brief" width={520} height={420}>
+          <div className="wf" style={{ padding: 24, height: '100%', boxSizing: 'border-box', background: PAPER, position: 'relative' }}>
+            <WFMono size={10} color={MUTED}>README.md</WFMono>
+            <div style={{ fontFamily: HAND_FONT, fontSize: 32, fontWeight: 700, marginTop: 4, lineHeight: 1.1 }}>
+              dark-themed,<br/><span style={{ color: ACCENT }}>green-accented</span><br/>portfolio site.
+            </div>
+            <div style={{ marginTop: 18, fontFamily: MONO, fontSize: 11, lineHeight: 1.7, color: INK }}>
+              <div>• bold display + mono body</div>
+              <div>• custom cursor (ring+dot)</div>
+              <div>• noise/grain overlay</div>
+              <div>• scroll-triggered entrance</div>
+              <div>• parallax on hero</div>
+              <div>• cinematic loading screen</div>
+            </div>
+            <div style={{ marginTop: 16 }}>
+              <WFMono size={10} color={MUTED}>sections:</WFMono>
+              <div style={{ fontFamily: HAND_FONT, fontSize: 13, marginTop: 3 }}>
+                hero · about · skills · projects · experience · contact
+              </div>
+            </div>
+            <WFNote style={{ position: 'absolute', bottom: 14, right: 14 }} rotate={-3}>
+              These wireframes explore <b>structure</b>, not final visuals. Pick a direction, then we build it hi-fi.
+            </WFNote>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="legend" label="legend" width={300} height={420}>
+          <div className="wf" style={{ padding: 18, height: '100%', boxSizing: 'border-box', background: PAPER }}>
+            <WFLabel size={14} style={{ fontWeight: 700 }}>wireframe key</WFLabel>
+            <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <WFPlaceholder w={36} h={36} />
+                <WFMono size={10} color={MUTED}>image placeholder</WFMono>
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <div style={{ width: 36, height: 36, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 3 }}>
+                  <WFLines n={3} size={1.5} gap={3} />
+                </div>
+                <WFMono size={10} color={MUTED}>body copy lines</WFMono>
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <WFAccentDot />
+                <WFMono size={10} color={MUTED}>= final green accent<br/>(#00ff88 range)</WFMono>
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <WFNote style={{ transform: 'rotate(-2deg)', fontSize: 10, padding: '3px 6px', maxWidth: 80 }}>note</WFNote>
+                <WFMono size={10} color={MUTED}>designer note</WFMono>
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <WFBtn style={{ fontSize: 11, padding: '4px 8px' }}>btn</WFBtn>
+                <WFMono size={10} color={MUTED}>CTA / action</WFMono>
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <WFMono size={10}>mono</WFMono>
+                <WFLabel size={13}>hand</WFLabel>
+                <WFMono size={10} color={MUTED}>typography</WFMono>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* LOADING SCREEN */}
+      <DCSection id="loading" title="Loading screen" subtitle="Cinematic boot animation — shown on first load, fades out to reveal hero">
+        <DCArtboard id="desktop" label="desktop — typing boot sequence" width={520} height={420}>
+          <LoadingScreen />
+        </DCArtboard>
+        <DCArtboard id="mobile" label="mobile" width={260} height={480}>
+          <MobileLoading />
+        </DCArtboard>
+      </DCSection>
+
+      {/* 4 DIRECTIONS */}
+      <DCSection id="directions" title="4 structural directions" subtitle="Same brief, four takes. Each is a full desktop-viewport concept — focus any to see detail.">
+        <DCArtboard id="a" label="A · Classic scroll  (baseline / safe)" width={900} height={620}>
+          <DirectionAClassic />
+        </DCArtboard>
+        <DCArtboard id="b" label="B · Terminal shell  (on-brand, unconventional)" width={900} height={620}>
+          <DirectionBTerminal />
+        </DCArtboard>
+        <DCArtboard id="c" label="C · Split IDE  (app-like, dense)" width={900} height={620}>
+          <DirectionCSplitIDE />
+        </DCArtboard>
+        <DCArtboard id="d" label="D · Horizontal slabs  (cinematic)" width={900} height={620}>
+          <DirectionDHorizontal />
+        </DCArtboard>
+      </DCSection>
+
+      {/* SKILLS VARIANTS */}
+      <DCSection id="skills" title="Section deep-dive — Skills" subtitle="Three takes on the skills showcase. Picks are independent of the page direction above.">
+        <DCArtboard id="progress" label="1 · progress bars (grouped)" width={520} height={420}>
+          <SkillsProgressGrid />
+        </DCArtboard>
+        <DCArtboard id="badges" label="2 · badge cloud (size = weight)" width={520} height={420}>
+          <SkillsBadgeCloud />
+        </DCArtboard>
+        <DCArtboard id="constellation" label="3 · constellation graph" width={520} height={420}>
+          <SkillsConstellation />
+        </DCArtboard>
+      </DCSection>
+
+      {/* PROJECT DETAIL */}
+      <DCSection id="project-detail" title="Section deep-dive — Project detail" subtitle="You picked fullscreen takeover. Here's how it's structured.">
+        <DCArtboard id="fullscreen" label="project — fullscreen takeover" width={520} height={420}>
+          <ProjectDetailFullscreen />
+        </DCArtboard>
+      </DCSection>
+
+      {/* EXPERIENCE */}
+      <DCSection id="experience" title="Section deep-dive — Experience" subtitle="Timeline listing + detail panel. Click a role to open responsibilities, tech, links.">
+        <DCArtboard id="timeline" label="timeline — default state" width={520} height={420}>
+          <ExperienceTimeline />
+        </DCArtboard>
+        <DCArtboard id="detail" label="timeline — detail panel open" width={520} height={420}>
+          <ExperienceDetailPanel />
+        </DCArtboard>
+      </DCSection>
+
+      {/* CONTACT */}
+      <DCSection id="contact" title="Section deep-dive — Contact / footer" subtitle="Single hero treatment — email-first, big and personal.">
+        <DCArtboard id="hero" label="contact hero" width={520} height={420}>
+          <ContactHero />
+        </DCArtboard>
+      </DCSection>
+
+      {/* MOBILE */}
+      <DCSection id="mobile" title="Mobile" subtitle="Direction A (classic scroll) adapted to mobile + drawer nav pattern. Loading screen is in the loading row above.">
+        <DCArtboard id="m-classic" label="mobile — direction A" width={260} height={480}>
+          <MobileClassic />
+        </DCArtboard>
+        <DCArtboard id="m-nav" label="mobile — drawer menu open" width={260} height={480}>
+          <MobileDrawerNav />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

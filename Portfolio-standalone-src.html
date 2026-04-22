@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Hamid Javed — Software Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+  /* Map Satoshi to Manrope so existing CSS continues to work */
+  @font-face { font-family: 'Satoshi'; src: local('Manrope'); font-weight: 400; }
+  @font-face { font-family: 'Satoshi'; src: local('Manrope'); font-weight: 500; }
+  @font-face { font-family: 'Satoshi'; src: local('Manrope'); font-weight: 700; }
+  @font-face { font-family: 'Satoshi'; src: local('Manrope'); font-weight: 900; }
+</style>
+<link rel="stylesheet" href="hifi/styles.css?v=4" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html { scroll-behavior: smooth; }
+</style>
+
+<template id="__bundler_thumbnail" data-bg-color="#0a0d0c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0a0d0c"/>
+    <g stroke="#1a2320" stroke-width="1" opacity="0.5">
+      <path d="M0 200 H1200 M0 400 H1200 M0 600 H1200"/>
+      <path d="M240 0 V800 M480 0 V800 M720 0 V800 M960 0 V800"/>
+    </g>
+    <text x="100" y="440" font-family="Satoshi, system-ui, sans-serif" font-size="150" font-weight="900" fill="#fff" letter-spacing="-6">Hamid</text>
+    <text x="100" y="580" font-family="Satoshi, system-ui, sans-serif" font-size="150" font-weight="900" fill="#4ade80" letter-spacing="-6">Javed</text>
+    <rect x="100" y="640" width="60" height="4" fill="#4ade80"/>
+    <text x="180" y="650" font-family="JetBrains Mono, monospace" font-size="20" fill="#7a8580" letter-spacing="2">SOFTWARE ENGINEER · PORTFOLIO</text>
+    <circle cx="1080" cy="140" r="6" fill="#4ade80"/>
+    <text x="1020" y="146" font-family="JetBrains Mono, monospace" font-size="16" fill="#7a8580" text-anchor="end">open</text>
+  </svg>
+</template>
+</head>
+<body>
+
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-grain"></div>
+<div class="bg-layer bg-vignette"></div>
+
+<div id="root"></div>
+
+<script type="text/babel" src="hifi/data.jsx"></script>
+<script type="text/babel" src="hifi/loader.jsx"></script>
+<script type="text/babel" src="hifi/hero-about.jsx"></script>
+<script type="text/babel" src="hifi/skills.jsx"></script>
+<script type="text/babel" src="hifi/projects.jsx"></script>
+<script type="text/babel" src="hifi/experience-contact.jsx"></script>
+<script type="text/babel" src="hifi/enhancements.jsx"></script>
+<script type="text/babel" src="hifi/nav-tweaks.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "hue": 145,
+  "bg": "particles",
+  "anim": true,
+  "cursor": true,
+  "loader": true,
+  "loaderStyle": "sweep"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweaks] = React.useState(TWEAK_DEFAULTS);
+  const [booted, setBooted] = React.useState(() => {
+    try { return sessionStorage.getItem('loader-seen') === '1' || !TWEAK_DEFAULTS.loader; }
+    catch (e) { return !TWEAK_DEFAULTS.loader; }
+  });
+
+  // Persist tweak changes through the host bridge.
+  const persist = React.useCallback((next) => {
+    try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: next }, '*'); } catch (e) {}
+  }, []);
+
+  // Apply tweaks to the document (hue var, anim/cursor body classes).
+  React.useEffect(() => {
+    document.documentElement.style.setProperty('--hue', tweaks.hue);
+    document.body.classList.toggle('no-anim', !tweaks.anim);
+  }, [tweaks]);
+
+  useReveal();
+
+  const onLoaderDone = () => {
+    try { sessionStorage.setItem('loader-seen', '1'); } catch (e) {}
+    setBooted(true);
+  };
+
+  return (
+    <>
+      {tweaks.loader && !booted && <LoadingOverlay onDone={onLoaderDone} variant={tweaks.loaderStyle} />}
+      <CustomCursor enabled={tweaks.cursor} />
+      <ScrollProgress />
+      <CursorSpotlight />
+      <MagneticButtons />
+      <CardTilt />
+      <SectionNumAnimator />
+      <Nav />
+      <main>
+        <Hero bgVariant={tweaks.bg} />
+        <About />
+        <SkillsConstellation />
+        <MarqueeStrip />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+      <TweaksPanel tweaks={tweaks} setTweaks={setTweaks} onPersist={persist} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
